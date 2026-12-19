@@ -1,0 +1,9 @@
+node_modules/
+build/
+*.zkey
+*.wasm
+*.r1cs
+*.sym
+*.ptau
+*.log
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "holdproof": {
+    "file": "holdproof",
+    "template": "HoldProof",
+    "params": [20, 64],
+    "pubs": ["merkleRoot", "threshold", "externalNullifier", "signalHash", "nullifier"]
+  }
+}

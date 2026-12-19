@@ -1,0 +1,26 @@
+{
+  "name": "@holdproof/circuits",
+  "version": "0.1.0",
+  "description": "HoldProof — unlinkable holder attestation circuit for CKB (Circom/Groth16)",
+  "license": "MIT",
+  "scripts": {
+    "compile": "circomkit compile holdproof",
+    "setup": "circomkit setup holdproof",
+    "vkey": "circomkit vkey holdproof",
+    "test": "mocha"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.16",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.12.7",
+    "chai": "^4.4.1",
+    "circomkit": "^0.3.2",
+    "circomlib": "^2.0.5",
+    "mocha": "^10.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "circomlibjs": "^0.1.7"
+  }
+}
