@@ -1,0 +1,17 @@
+# Native (host) workspace: snarkjs→molecule tooling and the ckb-testtool
+# integration tests. The on-chain (riscv, no_std) crates live in their own
+# workspace under `script/` so they are never built for the host target.
+[workspace]
+resolver = "2"
+members = ["host", "integration-tests"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+ark-bn254     = { version = "0.5", default-features = false, features = ["curve"] }
+ark-ff        = { version = "0.5", default-features = false }
+ark-ec        = { version = "0.5", default-features = false }
+ark-groth16   = { version = "0.5", default-features = false }
+ark-serialize = { version = "0.5", default-features = false }

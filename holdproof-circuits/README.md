@@ -21,11 +21,26 @@ else consumes:
 | 1 | `identityCommitment = Poseidon(identitySecret)` |
 | 2 | `leaf = Poseidon(identityCommitment, value)` |
 | 3 | `leaf` is included in `merkleRoot` (Merkle path) |
-| 4 | `value >= threshold` (range-checked to 252 bits) |
+| 4 | `value >= threshold` (range-checked to 64 bits — CKB amounts fit with headroom) |
 | 5 | `nullifier == Poseidon(Poseidon(identitySecret, 1), externalNullifier)` |
+| 6 | `signalHash` bound into the constraint system (context binding) |
 
-Public signals: `merkleRoot`, `threshold`, `externalNullifier`, `nullifier`.
+Public signals: `merkleRoot`, `threshold`, `externalNullifier`, `signalHash`, `nullifier`.
 Everything else (`identitySecret`, `value`, the Merkle path) stays private.
+
+### Context binding (anti front-running)
+
+`signalHash` carries a caller-chosen context — recipient address, session id, or tx digest.
+In Groth16 a public input is only bound if it appears in a constraint, so a quadratic
+binding (`signalHash * signalHash`) pins it. Without it, a mempool observer could lift your
+proof and replay it in a different context. `npm run prove:check` demonstrates end-to-end
+that tampering **any** public signal (including `signalHash`) after proving fails verification.
+
+### Soundness is tested, not assumed
+
+`npm test` runs 9 witness tests: valid + boundary pass; under-threshold, oversized value
+(> 2^64), tampered nullifier, tampered root, and a forged leaf all **fail** as they must.
+That forged-leaf test is the trustless property — you cannot lie about `value`.
 
 ## Why it's trustless (the key property)
 

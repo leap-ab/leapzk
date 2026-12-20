@@ -1,0 +1,9 @@
+{
+  "name": "holdproof-deploy",
+  "private": true,
+  "type": "module",
+  "description": "CCC-based tooling to deploy HoldProof to CKB Pudge testnet",
+  "dependencies": {
+    "@ckb-ccc/core": "^1.11.0"
+  }
+}

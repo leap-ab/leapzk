@@ -1,0 +1,29 @@
+# --- third-party study material (never publish; see ATTRIBUTION.md files) ---
+reference/
+
+# --- secrets (testnet key etc.) ---
+.secret/
+**/.secret/
+*.key
+
+# --- Rust build output ---
+target/
+**/target/
+
+# --- Node ---
+node_modules/
+**/node_modules/
+
+# --- circuit build artifacts & large crypto blobs ---
+build/
+**/build/
+*.zkey
+*.wasm
+*.r1cs
+*.sym
+*.ptau
+pot*.ptau
+
+# --- misc ---
+*.log
+.DS_Store
