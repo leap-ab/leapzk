@@ -83,7 +83,7 @@ flowchart LR
     subgraph Browser["User's browser (secrets never leave)"]
       A[identitySecret + value] --> B[Circom/snarkjs proof]
     end
-    subgraph Backend["Indexer (trust-minimized)"]
+    subgraph Backend["Rust indexer (trust-minimized)"]
       C[public CKB cells] --> D[Merkle snapshot root]
     end
     B --> E[Molecule witness]
@@ -142,6 +142,8 @@ holdproof-scripts/       CKB verifier + tooling
   ├── host/              snarkjs → arkworks → Molecule encoders
   ├── integration-tests/ end-to-end CKB-VM tests
   └── deploy/            CCC tooling: gen-account, preflight, deploy, mint
+holdproof-backend/       (planned) Rust indexer + API: public-cell Merkle snapshot
+holdproof-app/           (planned) production web app: "prove ≥ X" in the browser
 ```
 
 Each subproject carries its own `README.md` and `ATTRIBUTION.md`.
@@ -155,9 +157,12 @@ in CKB-VM, and a **live deployment + minted attestation on Pudge**.
 
 **Next deliverables:**
 
-- [ ] **Backend indexer** — scan public CKB cells, build & publish the Merkle snapshot root.
-- [ ] **TypeScript SDK** — `generateProof` / input-builders, one import for any dApp.
-- [ ] **Demo UI** — "prove ≥ X in the browser," verifier confirms, balance never shown.
+- [ ] **Backend indexer (Rust)** — scan public CKB cells, build & publish the Merkle snapshot
+      root via an HTTP API. Uses a **circomlib-compatible Poseidon** so the roots and paths it
+      serves match what the circuit recomputes in-circuit.
+- [ ] **TypeScript SDK** — `generateProof` / input-builders for browser proof generation (snarkjs).
+- [ ] **Production web app** — a polished UI: "prove ≥ X in the browser," verifier confirms,
+      balance never shown.
 - [ ] **Phase-2 hardening** — `merkleRoot` anchoring via a snapshot-registry cell; an SMT
       nullifier-uniqueness registry for global double-attestation prevention.
 - [ ] **Mainnet readiness** — a multi-party trusted-setup ceremony (testnet uses a single
